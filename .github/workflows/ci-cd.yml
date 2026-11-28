@@ -35,11 +35,13 @@ jobs:
         docker-compose build
     
     - name: Log in to Azure
+      if: github.event_name == 'push'
       uses: azure/login@v1
       with:
         creds: ${{ secrets.AZURE_CREDENTIALS }}
     
     - name: Deploy microservices to Azure App Services
+      if: github.event_name == 'push'
       run: |
         az webapp up --name microservice1 --resource-group MyResourceGroup --plan MyAppServicePlan
         az webapp up --name microservice2 --resource-group MyResourceGroup --plan MyAppServicePlan
